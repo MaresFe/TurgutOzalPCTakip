@@ -1,0 +1,133 @@
+﻿@model TurgutOzalPCTakip.Models.Bilgisayar
+
+@{
+    ViewData["Title"] = "Yeni Bilgisayar Ekle";
+}
+
+@section Styles {
+    <style>
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group label {
+                display: block;
+                color: #002060;
+                font-weight: 600;
+                margin-bottom: 8px;
+            }
+
+            .form-group input,
+            .form-group select {
+                width: 100%;
+                padding: 12px;
+                border: 2px solid #E0E0E0;
+                border-radius: 8px;
+                font-size: 16px;
+            }
+
+                .form-group input:focus,
+                .form-group select:focus {
+                    outline: none;
+                    border-color: #0066CC;
+                }
+
+        .btn-kaydet {
+            background: linear-gradient(135deg, #00A651 0%, #00D969 100%);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+            .btn-kaydet:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0, 166, 81, 0.4);
+            }
+
+        .btn-iptal {
+            background: #666;
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+            .btn-iptal:hover {
+                background: #333;
+            }
+
+        .form-header {
+            background: linear-gradient(135deg, #002060 0%, #0066CC 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+    </style>
+}
+
+<div class="card">
+    <div class="form-header">
+        <h2>➕ Yeni Bilgisayar Ekle</h2>
+    </div>
+
+    <div class="form-container">
+        <form method="post">
+            <div class="form-group">
+                <label for="Fakulte">Fakülte</label>
+                <input type="text" id="Fakulte" name="Fakulte" required
+                       placeholder="Örn: Mühendislik Fakültesi" />
+            </div>
+
+            <div class="form-group">
+                <label for="OdaLab">Oda/Lab</label>
+                <input type="text" id="OdaLab" name="OdaLab" required
+                       placeholder="Örn: Bilgisayar Lab-1" />
+            </div>
+
+            <div class="form-group">
+                <label for="IpAdresi">IP Adresi (Opsiyonel)</label>
+                <input type="text" id="IpAdresi" name="IpAdresi"
+                       placeholder="Örn: 192.168.1.10" />
+            </div>
+
+            <div class="form-group">
+                <label for="InternetVarMi">İnternet Durumu</label>
+                <select id="InternetVarMi" name="InternetVarMi">
+                    <option value="true">Var</option>
+                    <option value="false">Yok</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="AcikMi">PC Durumu</label>
+                <select id="AcikMi" name="AcikMi">
+                    <option value="true">Açık</option>
+                    <option value="false">Kapalı</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-kaydet">💾 Kaydet</button>
+            <a href="/Admin/Index" class="btn-iptal">❌ İptal</a>
+        </form>
+    </div>
+</div>

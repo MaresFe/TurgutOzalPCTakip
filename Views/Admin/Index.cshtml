@@ -1,0 +1,238 @@
+﻿@model List<TurgutOzalPCTakip.Models.Bilgisayar>
+
+@{
+    ViewData["Title"] = "Admin Kontrol Paneli";
+}
+
+@section Styles {
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #002060 0%, #0066CC 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .admin-logo img {
+                height: 50px;
+                background: white;
+                padding: 5px;
+                border-radius: 5px;
+            }
+
+            .admin-logo h2 {
+                font-size: 24px;
+                margin: 0;
+            }
+
+        .btn-ekle {
+            background: #00A651;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+
+            .btn-ekle:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0, 166, 81, 0.4);
+            }
+
+        .mesaj {
+            background: #E8F5E9;
+            color: #00A651;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #002060 0%, #0066CC 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #E0E0E0;
+            transition: background 0.2s;
+        }
+
+            tbody tr:hover {
+                background: #F5F9FF;
+            }
+
+        td {
+            padding: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+            .badge.success {
+                background: #E8F5E9;
+                color: #00A651;
+            }
+
+            .badge.danger {
+                background: #FFEBEE;
+                color: #CC0000;
+            }
+
+            .badge.primary {
+                background: #E3F2FD;
+                color: #0066CC;
+            }
+
+            .badge.warning {
+                background: #FFF3E0;
+                color: #FF9900;
+            }
+
+        .btn-duzenle {
+            background: #0066CC;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            margin-right: 5px;
+            display: inline-block;
+        }
+
+        .btn-sil {
+            background: #CC0000;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-duzenle:hover {
+            background: #002060;
+        }
+
+        .btn-sil:hover {
+            background: #990000;
+        }
+
+        .btn-ana-sayfa {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border: 2px solid white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+            .btn-ana-sayfa:hover {
+                background: white;
+                color: #002060;
+            }
+    </style>
+}
+
+<div class="card">
+    <div class="admin-header">
+        <div class="admin-logo">
+            <img src="/images/logo.png" alt="Logo" onerror="this.style.display='none'" />
+            <h2>⚙️ Admin Kontrol Paneli</h2>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <a href="/Home/Index" class="btn-ana-sayfa">🏠 Ana Sayfa</a>
+            <a href="/Admin/Ekle" class="btn-ekle">➕ Yeni Bilgisayar Ekle</a>
+        </div>
+    </div>
+
+    @if (TempData["Mesaj"] != null)
+    {
+        <div class="mesaj">
+            ✓ @TempData["Mesaj"]
+        </div>
+    }
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fakülte</th>
+                    <th>Oda/Lab</th>
+                    <th>PC No</th>
+                    <th>IP Adresi</th>
+                    <th>İnternet</th>
+                    <th>Durum</th>
+                    <th>Son Kontrol</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var pc in Model)
+                {
+                    <tr>
+                        <td><strong>#@pc.Id</strong></td>
+                        <td>@pc.Fakulte</td>
+                        <td>@pc.OdaLab</td>
+                        <td>PC-@pc.PcNumarasi</td>
+                        <td>@(string.IsNullOrEmpty(pc.IpAdresi) ? "-" : pc.IpAdresi)</td>
+                        <td>
+                            <span class="badge @(pc.InternetVarMi ? "success" : "danger")">
+                                @(pc.InternetVarMi ? "✓ Var" : "✗ Yok")
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge @(pc.AcikMi ? "primary" : "warning")">
+                                @(pc.AcikMi ? "🟢 Açık" : "🔴 Kapalı")
+                            </span>
+                        </td>
+                        <td>@pc.SonKontrolZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            <a href="/Admin/Duzenle/@pc.Id" class="btn-duzenle">✏️ Düzenle</a>
+                            <form method="post" action="/Admin/Sil/@pc.Id" style="display: inline;"
+                                  onsubmit="return confirm('Bu bilgisayarı silmek istediğinize emin misiniz?');">
+                                <button type="submit" class="btn-sil">🗑️ Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
