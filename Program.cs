@@ -2,17 +2,18 @@ using Microsoft.EntityFrameworkCore;
 using TurgutOzalPCTakip.Data;
 using TurgutOzalPCTakip.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using OfficeOpenXml;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // MVC servislerini ekle
 builder.Services.AddControllersWithViews();
 
-// Veritabaný baðlantýsýný ekle
+// Veritabanï¿½ baï¿½lantï¿½sï¿½nï¿½ ekle
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Otomatik veri kayýt servisi
+// Otomatik veri kayï¿½t servisi
 builder.Services.AddHostedService<VeriKayitServisi>();
 
 // Authentication ekle
@@ -24,12 +25,12 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
     });
 
-// EPPlus lisans ayarý
+// EPPlus lisans ayarï¿½
 OfficeOpenXml.ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
 
 var app = builder.Build();
 
-// Geliþtirme ortamý ayarlarý
+// Geliï¿½tirme ortamï¿½ ayarlarï¿½
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
